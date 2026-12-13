@@ -372,6 +372,19 @@
    "what": "Cut and destroy wilted shoots weekly, set pheromone traps and spray only the zone."
   }
  },
+ "treatOrg": {
+  "early_blight": "Neem oil 1500 ppm",
+  "late_blight": "Bordeaux mixture 1%",
+  "leaf_curl": "Neem oil + yellow sticky traps",
+  "fruit_borer": "Bt (Bacillus thuringiensis) + pheromone traps",
+  "aphids": "Neem oil or mild soap solution",
+  "water_stress": "Targeted irrigation + mulching",
+  "nitrogen_deficiency": "Vermicompost / jeevamrut",
+  "yellow_vein_mosaic": "Remove infected plants + neem oil + yellow traps",
+  "black_rot": "Remove infected leaves + Bordeaux mixture 1%",
+  "diamondback_moth": "Bt + pheromone traps",
+  "shoot_fruit_borer": "Cut and destroy affected shoots + pheromone traps"
+ },
  "safety": {
   "title": "Spray Safety Check",
   "sub": "Weather decides whether spraying is safe now",

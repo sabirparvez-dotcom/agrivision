@@ -64,7 +64,9 @@ export function getAnalyzer(mode: 'mock' | 'api', apiBase = '/api'): ImageAnalyz
       const res = await fetch(`${apiBase}/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ images: images.map(({ id, name, crop }) => ({ id, name, crop })) }) });
       if (!res.ok) throw new Error(`Analyzer API returned ${res.status}`);
       onProgress?.(images.length, images.length);
-      return (await res.json()) as DetectionResult[];
+      const out = (await res.json()) as DetectionResult[];
+      // the backend never sees blob: previews, so attach each detection to its input image here
+      return out.map((r) => ({ ...r, detections: r.detections.map((d) => ({ ...d, imageUrl: images.find((i) => i.id === r.imageId)?.url ?? '' })) }));
     },
   };
 }

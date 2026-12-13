@@ -30,6 +30,7 @@ export function HealthRing({ score, size = 148, onClick, label }: { score: numbe
   }, [score, reduce]);
   const lab = healthLabel(score);
   const color = lab === 'healthy' ? 'rgb(var(--accent))' : lab === 'attention' ? 'rgb(var(--warning))' : 'rgb(var(--disease))';
+  const ink = lab === 'healthy' ? 'rgb(var(--accent-ink))' : lab === 'attention' ? 'rgb(var(--warning-ink))' : 'rgb(var(--disease-ink))';
   const r = 44, c = 2 * Math.PI * r;
   const Comp = onClick ? 'button' : 'div';
   return (
@@ -41,7 +42,7 @@ export function HealthRing({ score, size = 148, onClick, label }: { score: numbe
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="tnum font-bold leading-none" style={{ fontSize: size * 0.27 }}>{v}</span>
         <span className="text-xs text-muted">/100</span>
-        <span className="mt-0.5 text-xs font-semibold" style={{ color }}>{t(`health.label.${lab}`)}</span>
+        <span className="mt-0.5 text-xs font-semibold" style={{ color: ink }}>{t(`health.label.${lab}`)}</span>
       </div>
     </Comp>
   );
@@ -52,7 +53,7 @@ export function ZoneChip({ type, pct, active, onClick }: { type: ZoneType; pct?:
   const I = ZONE_ICON[type];
   const Comp = onClick ? 'button' : 'span';
   return (
-    <Comp onClick={onClick} aria-pressed={onClick ? !!active : undefined} className={clsx('inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-sm font-medium', active === false ? 'border-border text-muted' : 'border-transparent')} style={active !== false ? { background: `color-mix(in srgb, ${zoneColor(type)} 16%, transparent)`, color: zoneColor(type) } : undefined}>
+    <Comp onClick={onClick} aria-pressed={onClick ? !!active : undefined} className={clsx('inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-sm font-medium', active === false ? 'border-border text-muted' : 'border-transparent')} style={active !== false ? { background: `color-mix(in srgb, ${zoneColor(type)} 16%, transparent)`, color: `rgb(var(--${type === 'pest' ? 'warning' : type}-ink))` } : undefined}>
       <I size={15} aria-hidden />
       <span className="text-text">{t(`zone.${type}`)}</span>
       {pct !== undefined && <span className="tnum font-semibold">{pct.toFixed(1)}%</span>}
@@ -78,7 +79,7 @@ export function StatCard({ label, value, sub, spark, icon: Icon, tone = 'primary
     <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4">
       <div className="flex items-center gap-2 text-sm text-muted">
         {Icon && <Icon size={16} style={{ color: `rgb(var(--${tone}))` }} aria-hidden />}
-        <span className="truncate">{label}</span>
+        <span className="line-clamp-2 leading-tight">{label}</span>
       </div>
       <div className="tnum text-xl font-bold">{value}</div>
       {sub && <div className="text-xs text-muted">{sub}</div>}
@@ -132,7 +133,7 @@ export function SafetyGauge({ level, size = 200 }: { level: SafetyLevel; size?: 
   const { t } = useTranslation();
   const angle = level === 'safe' ? -60 : level === 'caution' ? 0 : 60;
   const Icon = level === 'safe' ? ShieldCheck : level === 'caution' ? ShieldAlert : ShieldX;
-  const color = level === 'safe' ? 'rgb(var(--healthy))' : level === 'caution' ? 'rgb(var(--warning))' : 'rgb(var(--disease))';
+  const color = level === 'safe' ? 'rgb(var(--healthy-ink))' : level === 'caution' ? 'rgb(var(--warning-ink))' : 'rgb(var(--disease-ink))';
   const arc = (a0: number, a1: number) => {
     const p = (a: number) => [60 + 48 * Math.cos(((a - 90) * Math.PI) / 180), 64 + 48 * Math.sin(((a - 90) * Math.PI) / 180)];
     const [x0, y0] = p(a0), [x1, y1] = p(a1);

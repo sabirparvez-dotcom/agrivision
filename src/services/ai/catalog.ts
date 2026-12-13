@@ -20,7 +20,8 @@ export const PROBLEM_TYPE: Record<Problem, ZoneType> = {
   water_stress: 'water', nitrogen_deficiency: 'disease',
 };
 
-/** Sample treatment library. Product names stay in Latin script; every description is an i18n key (treat.<problem>.*).
+/** Sample treatment library. Chemical product names stay in Latin script (as on labels); the organic option text is the
+ *  i18n key treatOrg.<problem> and the advice is treat.<problem>.what. `organic` below is the English reference only.
  *  Doses are SAMPLE values for a prototype — the UI always says to confirm with the local agri officer / KVK. */
 export interface TreatmentSpec { organic: string; chemical: string | null; dosePerLitre: string; costPerAcre: number; litresPerAcre: number; actWithinDays: number }
 export const TREATMENTS: Record<Problem, TreatmentSpec> = {
@@ -29,7 +30,7 @@ export const TREATMENTS: Record<Problem, TreatmentSpec> = {
   leaf_curl: { organic: 'Neem oil + yellow sticky traps', chemical: 'Imidacloprid 17.8% SL (whitefly)', dosePerLitre: '5 ml (neem) · 0.3 ml (Imidacloprid)', costPerAcre: 1250, litresPerAcre: 10, actWithinDays: 4 },
   fruit_borer: { organic: 'Bt (Bacillus thuringiensis) + pheromone traps', chemical: 'Emamectin benzoate 5% SG', dosePerLitre: '2 g (Bt) · 0.4 g (Emamectin)', costPerAcre: 1600, litresPerAcre: 10, actWithinDays: 3 },
   aphids: { organic: 'Neem oil or mild soap solution', chemical: 'Thiamethoxam 25% WG', dosePerLitre: '5 ml (neem) · 0.25 g (Thiamethoxam)', costPerAcre: 950, litresPerAcre: 10, actWithinDays: 5 },
-  water_stress: { organic: 'Targeted irrigation + mulching', chemical: null, dosePerLitre: '25–30 mm water', costPerAcre: 400, litresPerAcre: 0, actWithinDays: 2 },
+  water_stress: { organic: 'Targeted irrigation + mulching', chemical: null, dosePerLitre: '25–30 mm', costPerAcre: 400, litresPerAcre: 0, actWithinDays: 2 },
   nitrogen_deficiency: { organic: 'Vermicompost / jeevamrut', chemical: 'Urea 2% foliar spray', dosePerLitre: '20 g (urea)', costPerAcre: 700, litresPerAcre: 10, actWithinDays: 7 },
   yellow_vein_mosaic: { organic: 'Remove infected plants + neem oil + yellow traps', chemical: 'Thiamethoxam 25% WG (whitefly)', dosePerLitre: '5 ml (neem) · 0.25 g (Thiamethoxam)', costPerAcre: 1100, litresPerAcre: 10, actWithinDays: 3 },
   black_rot: { organic: 'Remove infected leaves + Bordeaux mixture 1%', chemical: 'Copper oxychloride 50% WP', dosePerLitre: '10 g (Bordeaux) · 3 g (Copper oxychloride)', costPerAcre: 1300, litresPerAcre: 10, actWithinDays: 3 },

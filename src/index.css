@@ -11,18 +11,29 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* text uses the ink tones (WCAG AA in both themes); backgrounds and borders keep the base colours */
+.text-primary { color: rgb(var(--primary-ink)); }
+.text-accent { color: rgb(var(--accent-ink)); }
+.text-healthy { color: rgb(var(--healthy-ink)); }
+.text-disease { color: rgb(var(--disease-ink)); }
+.text-water { color: rgb(var(--water-ink)); }
+.text-warning { color: rgb(var(--warning-ink)); }
+.text-on-accent { color: rgb(var(--on-accent)); }
 
 /* "Field Intelligence" tokens (spec §4) as RGB triplets so Tailwind can apply opacity. Light = farmers in sunlight. */
 :root {
   --bg: 246 248 243; --surface: 255 255 255; --surface-2: 238 243 234; --border: 220 229 214; --text: 19 32 26; --muted: 92 110 98;
-  --primary: 5 150 105; --accent: 101 163 13; --healthy: 22 163 74; --disease: 220 38 38; --water: 2 132 199; --warning: 217 119 6;
-  --on-primary: 255 255 255;
+  --primary: 4 120 87; --accent: 101 163 13; --healthy: 22 163 74; --disease: 220 38 38; --water: 2 132 199; --warning: 217 119 6;
+  --on-primary: 255 255 255; --on-accent: 19 32 26;
+  /* text "ink" tones: the spec's light colours are too pale for 4.5:1 text, fills keep the spec values */
+  --primary-ink: 6 95 70; --accent-ink: 54 83 20; --healthy-ink: 22 101 52; --disease-ink: 153 27 27; --water-ink: 7 89 133; --warning-ink: 154 52 18;
   color-scheme: light;
 }
 .dark {
   --bg: 7 19 13; --surface: 13 31 22; --surface-2: 19 42 30; --border: 31 58 43; --text: 232 241 234; --muted: 139 163 148;
   --primary: 52 211 153; --accent: 163 230 53; --healthy: 34 197 94; --disease: 239 68 68; --water: 56 189 248; --warning: 245 158 11;
-  --on-primary: 4 28 18;
+  --on-primary: 4 28 18; --on-accent: 4 28 18;
+  --primary-ink: 52 211 153; --accent-ink: 163 230 53; --healthy-ink: 34 197 94; --disease-ink: 248 113 113; --water-ink: 56 189 248; --warning-ink: 245 158 11;
   color-scheme: dark;
 }
 html { font-size: 16px; }

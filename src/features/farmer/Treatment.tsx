@@ -51,7 +51,7 @@ export default function Treatment() {
             <p className="text-sm">{t(`treat.${z.problem}.what`)}</p>
             <div className="rounded-xl border border-healthy/40 bg-healthy/10 p-3">
               <Badge tone="healthy" icon={Leaf}>{t('treat.organicFirst')}</Badge>
-              <p className="mt-1 font-semibold">{tr.organic}</p>
+              <p className="mt-1 font-semibold">{t(`treatOrg.${z.problem}`)}</p>
             </div>
             {tr.chemical && (
               <div className="rounded-xl bg-surface-2 p-3">

@@ -53,7 +53,7 @@ export function revenueByPlan(bookings: Booking[]) {
 }
 
 export interface Outbreak { key: string; problem: Problem; farms: { farm: Farm; farmer: Farmer; scan: Scan }[]; near: string; district: string; radiusKm: number }
-/** Disease clusters: ≥3 farms whose latest scan (last 14 days) shows the same disease within 25 km of each other. */
+/** Disease clusters: ≥3 farms whose latest scan (last 14 days) shows the same disease, linked by ≤20 km hops. */
 export function outbreaks(farmers: Farmer[], farms: Farm[], scans: Scan[], now = new Date()): Outbreak[] {
   const recent = farms.map((f) => ({ f, s: latest(scans, f.id) })).filter((x) => x.s && now.getTime() - new Date(x.s.completedAt).getTime() < 14 * 86400000);
   const byProblem = new Map<Problem, typeof recent>();
@@ -63,8 +63,15 @@ export function outbreaks(farmers: Farmer[], farms: Farm[], scans: Scan[], now =
     const used = new Set<string>();
     list.forEach((seed) => {
       if (used.has(seed.f.id)) return;
-      const c = centroid(seed.f.boundary);
-      const group = list.filter((x) => !used.has(x.f.id) && distanceKm(c, centroid(x.f.boundary)) <= 25);
+      // single-linkage: a farm joins the cluster if it is within 20 km of any farm already in it
+      const group = [seed];
+      for (let grew = true; grew; ) {
+        grew = false;
+        for (const x of list) {
+          if (used.has(x.f.id) || group.includes(x)) continue;
+          if (group.some((g) => distanceKm(centroid(g.f.boundary), centroid(x.f.boundary)) <= 20)) { group.push(x); grew = true; }
+        }
+      }
       if (group.length < 3) return;
       group.forEach((g) => used.add(g.f.id));
       const mid: LngLat = [group.reduce((a, g) => a + centroid(g.f.boundary)[0], 0) / group.length, group.reduce((a, g) => a + centroid(g.f.boundary)[1], 0) / group.length];

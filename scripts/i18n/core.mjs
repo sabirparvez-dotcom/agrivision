@@ -84,7 +84,7 @@ export default {
   'home.speak': ['Speak', 'बोलें', 'बोलीं'],
   'home.alerts': ['Alerts', 'चेतावनी', 'चेतावनी'],
   'home.noAlerts': ['No problems found in the last scan.', 'पिछले स्कैन में कोई समस्या नहीं मिली।', 'पिछला स्कैन में कवनो दिक्कत ना मिलल।'],
-  'home.alert': ['{{problem}} detected in Zone {{zone}}', 'ज़ोन {{zone}} में {{problem}} मिला', 'ज़ोन {{zone}} में {{problem}} मिलल'],
+  'home.alert': ['{{problem}} detected in Zone {{zone}}', 'ज़ोन {{zone}}: {{problem}} पाया गया', 'ज़ोन {{zone}} में {{problem}} मिलल'],
   'home.actWithin': ['Act within {{days}} days', '{{days}} दिन में कार्रवाई करें', '{{days}} दिन में उपाय करीं'],
 
   // health / explain

@@ -31,6 +31,19 @@ export default {
   'treat.diamondback_moth.what': ['Spray Bt on the affected zone in the evening; repeat after 10 days if needed.', 'प्रभावित ज़ोन में शाम को बीटी का छिड़काव करें; ज़रूरत हो तो 10 दिन बाद दोहराएं।', 'असर वाला ज़ोन में साँझ के बीटी छिरकाव करीं; जरूरत होखे त 10 दिन बाद दोहराईं।'],
   'treat.shoot_fruit_borer.what': ['Cut and destroy wilted shoots weekly, set pheromone traps and spray only the zone.', 'मुरझाई कोंपलें हर हफ्ते काटकर नष्ट करें, फेरोमोन ट्रैप लगाएं और सिर्फ़ ज़ोन में छिड़काव करें।', 'मुरझाइल कोंपल हर हफ्ता काट के नष्ट करीं, फेरोमोन ट्रैप लगाईं आ खाली ज़ोन में छिरकाव करीं।'],
 
+  // organic options (product names stay in Latin script, as printed on labels)
+  'treatOrg.early_blight': ['Neem oil 1500 ppm', 'नीम तेल 1500 ppm (Neem oil)', 'नीम तेल 1500 ppm (Neem oil)'],
+  'treatOrg.late_blight': ['Bordeaux mixture 1%', 'बोर्डो मिश्रण 1% (Bordeaux mixture)', 'बोर्डो मिश्रण 1% (Bordeaux mixture)'],
+  'treatOrg.leaf_curl': ['Neem oil + yellow sticky traps', 'नीम तेल + पीले चिपचिपे जाल', 'नीम तेल + पीयर चिपकू जाल'],
+  'treatOrg.fruit_borer': ['Bt (Bacillus thuringiensis) + pheromone traps', 'बीटी (Bacillus thuringiensis) + फेरोमोन ट्रैप', 'बीटी (Bacillus thuringiensis) + फेरोमोन ट्रैप'],
+  'treatOrg.aphids': ['Neem oil or mild soap solution', 'नीम तेल या हल्का साबुन घोल', 'नीम तेल भा हल्का साबुन घोल'],
+  'treatOrg.water_stress': ['Targeted irrigation + mulching', 'निशाना लगाकर सिंचाई + मल्चिंग', 'निशाना लगा के पटवन + पुआल बिछावन'],
+  'treatOrg.nitrogen_deficiency': ['Vermicompost / jeevamrut', 'वर्मीकम्पोस्ट / जीवामृत', 'वर्मीकम्पोस्ट / जीवामृत'],
+  'treatOrg.yellow_vein_mosaic': ['Remove infected plants + neem oil + yellow traps', 'संक्रमित पौधे हटाएं + नीम तेल + पीले जाल', 'रोगी पौधा हटाईं + नीम तेल + पीयर जाल'],
+  'treatOrg.black_rot': ['Remove infected leaves + Bordeaux mixture 1%', 'संक्रमित पत्तियाँ हटाएं + बोर्डो मिश्रण 1%', 'रोगी पत्ता हटाईं + बोर्डो मिश्रण 1%'],
+  'treatOrg.diamondback_moth': ['Bt + pheromone traps', 'बीटी + फेरोमोन ट्रैप', 'बीटी + फेरोमोन ट्रैप'],
+  'treatOrg.shoot_fruit_borer': ['Cut and destroy affected shoots + pheromone traps', 'प्रभावित कोंपलें काटकर नष्ट करें + फेरोमोन ट्रैप', 'असर वाला कोंपल काट के नष्ट करीं + फेरोमोन ट्रैप'],
+
   // safety / weather
   'safety.title': ['Spray Safety Check', 'छिड़काव सुरक्षा जांच', 'छिरकाव सुरक्षा जाँच'],
   'safety.sub': ['Weather decides whether spraying is safe now', 'मौसम से तय होता है कि अभी छिड़काव सुरक्षित है या नहीं', 'मौसम से तय होला कि अबहीं छिरकाव ठीक बा कि ना'],

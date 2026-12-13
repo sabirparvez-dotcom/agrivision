@@ -36,8 +36,8 @@ export default function DemoPage() {
       </p>
       <div className="grid gap-3 md:grid-cols-3" role="tablist" aria-label={t('demo.cards')}>
         {(['map', 'detect', 'sim'] as const).map((k, i) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={clsx('rounded-card border p-4 text-left transition-colors', tab === k ? 'border-primary bg-primary/10' : 'border-border bg-surface hover:border-primary/50')}>
-            <p className="text-xs font-semibold text-muted">0{i + 1}</p>
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={clsx('rounded-card border p-4 text-left transition-colors', tab === k ? 'border-primary bg-surface ring-2 ring-primary/40' : 'border-border bg-surface hover:border-primary/50')}>
+            <p className={clsx('text-xs font-semibold', tab === k ? 'text-primary' : 'text-muted')}>0{i + 1}</p>
             <p className="font-semibold">{t(`demo.card.${k}`)}</p>
             <p className="text-sm text-muted">{t(`demo.card.${k}Desc`)}</p>
           </button>
@@ -259,5 +259,5 @@ function Slider({ label, value, min, max, step, unit, onChange, hint }: { label:
   );
 }
 function Stat({ label, value, tone = 'primary' }: { label: string; value: string; tone?: string }) {
-  return <div className="rounded-xl bg-surface-2 p-3"><p className="text-xs text-muted">{label}</p><p className="tnum text-lg font-bold" style={{ color: `rgb(var(--${tone}))` }}>{value}</p></div>;
+  return <div className="rounded-xl bg-surface-2 p-3"><p className="text-xs text-muted">{label}</p><p className="tnum text-lg font-bold" style={{ color: `rgb(var(--${tone}-ink))` }}>{value}</p></div>;
 }

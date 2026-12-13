@@ -20,7 +20,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
         size === 'lg' && 'min-h-[48px] px-5 text-base',
         size === 'xl' && 'min-h-[60px] px-6 text-lg',
         variant === 'primary' && 'bg-primary text-on-primary hover:bg-primary/90',
-        variant === 'accent' && 'bg-accent text-on-primary hover:bg-accent/90',
+        variant === 'accent' && 'bg-accent text-on-accent hover:bg-accent/90',
         variant === 'secondary' && 'border border-border bg-surface-2 text-text hover:border-primary/60',
         variant === 'ghost' && 'text-text hover:bg-surface-2',
         variant === 'danger' && 'bg-disease text-white hover:bg-disease/90',

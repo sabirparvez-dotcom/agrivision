@@ -89,7 +89,7 @@
   "speak": "बोलें",
   "alerts": "चेतावनी",
   "noAlerts": "पिछले स्कैन में कोई समस्या नहीं मिली।",
-  "alert": "ज़ोन {{zone}} में {{problem}} मिला",
+  "alert": "ज़ोन {{zone}}: {{problem}} पाया गया",
   "actWithin": "{{days}} दिन में कार्रवाई करें"
  },
  "health": {
@@ -371,6 +371,19 @@
   "shoot_fruit_borer": {
    "what": "मुरझाई कोंपलें हर हफ्ते काटकर नष्ट करें, फेरोमोन ट्रैप लगाएं और सिर्फ़ ज़ोन में छिड़काव करें।"
   }
+ },
+ "treatOrg": {
+  "early_blight": "नीम तेल 1500 ppm (Neem oil)",
+  "late_blight": "बोर्डो मिश्रण 1% (Bordeaux mixture)",
+  "leaf_curl": "नीम तेल + पीले चिपचिपे जाल",
+  "fruit_borer": "बीटी (Bacillus thuringiensis) + फेरोमोन ट्रैप",
+  "aphids": "नीम तेल या हल्का साबुन घोल",
+  "water_stress": "निशाना लगाकर सिंचाई + मल्चिंग",
+  "nitrogen_deficiency": "वर्मीकम्पोस्ट / जीवामृत",
+  "yellow_vein_mosaic": "संक्रमित पौधे हटाएं + नीम तेल + पीले जाल",
+  "black_rot": "संक्रमित पत्तियाँ हटाएं + बोर्डो मिश्रण 1%",
+  "diamondback_moth": "बीटी + फेरोमोन ट्रैप",
+  "shoot_fruit_borer": "प्रभावित कोंपलें काटकर नष्ट करें + फेरोमोन ट्रैप"
  },
  "safety": {
   "title": "छिड़काव सुरक्षा जांच",

@@ -4,3 +4,8 @@ dev-dist/
 test-results/
 playwright-report/
 *.log
+backend/.venv/
+backend/__pycache__/
+.pytest_cache/
+backend/.pytest_cache/
+*.zip

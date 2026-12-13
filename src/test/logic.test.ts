@@ -137,3 +137,13 @@ describe('scan generator is exact for any seed', () => {
     }
   });
 });
+
+describe('FPO outbreak detection', () => {
+  it('finds the Late Blight cluster of 5 farms near Bihar Sharif', async () => {
+    const { outbreaks } = await import('@/features/admin/analytics');
+    const o = outbreaks(seed.farmers, seed.farms, seed.scans, new Date('2026-12-13T09:00:00+05:30'));
+    const lb = o.find((x) => x.problem === 'late_blight')!;
+    expect(lb.farms).toHaveLength(5);
+    expect(lb.near).toBe('Bihar Sharif');
+  });
+});
