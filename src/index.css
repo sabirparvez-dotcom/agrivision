@@ -1,0 +1,48 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/500.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet-draw/dist/leaflet.draw.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "Field Intelligence" tokens (spec §4) as RGB triplets so Tailwind can apply opacity. Light = farmers in sunlight. */
+:root {
+  --bg: 246 248 243; --surface: 255 255 255; --surface-2: 238 243 234; --border: 220 229 214; --text: 19 32 26; --muted: 92 110 98;
+  --primary: 5 150 105; --accent: 101 163 13; --healthy: 22 163 74; --disease: 220 38 38; --water: 2 132 199; --warning: 217 119 6;
+  --on-primary: 255 255 255;
+  color-scheme: light;
+}
+.dark {
+  --bg: 7 19 13; --surface: 13 31 22; --surface-2: 19 42 30; --border: 31 58 43; --text: 232 241 234; --muted: 139 163 148;
+  --primary: 52 211 153; --accent: 163 230 53; --healthy: 34 197 94; --disease: 239 68 68; --water: 56 189 248; --warning: 245 158 11;
+  --on-primary: 4 28 18;
+  color-scheme: dark;
+}
+html { font-size: 16px; }
+html.text-large { font-size: 18px; }
+body { @apply bg-bg text-text antialiased; font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
+:lang(hi), :lang(bho) { font-family: 'Noto Sans Devanagari', Inter, system-ui, sans-serif; }
+.tnum { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
+.glass { @apply bg-surface/80 backdrop-blur-md border border-border; }
+.leaflet-container { background: rgb(var(--surface-2)); font-family: inherit; }
+/* when satellite tiles cannot load (offline), the map still reads as a field */
+.map-fallback .leaflet-tile-pane { opacity: 1; }
+.map-fallback.leaflet-container {
+  background-color: #2f4a26;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 6px, transparent 6px 18px), radial-gradient(circle at 30% 30%, #3f5f2f, #22381c);
+}
+.leaflet-control-attribution { font-size: 10px; }
+.cell-glow { filter: drop-shadow(0 0 4px currentColor); }
+@keyframes scanline { from { transform: translateX(-10%); } to { transform: translateX(110%); } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(1.8); opacity: 0 } }
+.pulse-ring::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: rgb(var(--primary)); animation: pulse-ring 1.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.safe-x { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }

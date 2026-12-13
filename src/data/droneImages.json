@@ -1,0 +1,239 @@
+[
+ {
+  "id": "tomato-early-blight-1",
+  "crop": "tomato",
+  "problem": "early_blight",
+  "url": "/img/drone/tomato-early-blight-1.jpg",
+  "boxes": [
+   [
+    0.236,
+    0.304,
+    0.173,
+    0.248
+   ],
+   [
+    0.652,
+    0.518,
+    0.132,
+    0.218
+   ]
+  ]
+ },
+ {
+  "id": "tomato-early-blight-2",
+  "crop": "tomato",
+  "problem": "early_blight",
+  "url": "/img/drone/tomato-early-blight-2.jpg",
+  "boxes": [
+   [
+    0.456,
+    0.341,
+    0.258,
+    0.252
+   ]
+  ]
+ },
+ {
+  "id": "tomato-late-blight",
+  "crop": "tomato",
+  "problem": "late_blight",
+  "url": "/img/drone/tomato-late-blight.jpg",
+  "boxes": [
+   [
+    0.361,
+    0.453,
+    0.139,
+    0.156
+   ]
+  ]
+ },
+ {
+  "id": "tomato-leaf-curl",
+  "crop": "tomato",
+  "problem": "leaf_curl",
+  "url": "/img/drone/tomato-leaf-curl.jpg",
+  "boxes": [
+   [
+    0.484,
+    0.271,
+    0.245,
+    0.276
+   ]
+  ]
+ },
+ {
+  "id": "tomato-fruit-borer",
+  "crop": "tomato",
+  "problem": "fruit_borer",
+  "url": "/img/drone/tomato-fruit-borer.jpg",
+  "boxes": [
+   [
+    0.25,
+    0.514,
+    0.259,
+    0.18
+   ]
+  ]
+ },
+ {
+  "id": "tomato-aphids",
+  "crop": "tomato",
+  "problem": "aphids",
+  "url": "/img/drone/tomato-aphids.jpg",
+  "boxes": [
+   [
+    0.4,
+    0.268,
+    0.194,
+    0.299
+   ]
+  ]
+ },
+ {
+  "id": "tomato-water-stress",
+  "crop": "tomato",
+  "problem": "water_stress",
+  "url": "/img/drone/tomato-water-stress.jpg",
+  "boxes": [
+   [
+    0.433,
+    0.309,
+    0.293,
+    0.433
+   ]
+  ]
+ },
+ {
+  "id": "tomato-healthy",
+  "crop": "tomato",
+  "problem": null,
+  "url": "/img/drone/tomato-healthy.jpg",
+  "boxes": []
+ },
+ {
+  "id": "potato-late-blight",
+  "crop": "potato",
+  "problem": "late_blight",
+  "url": "/img/drone/potato-late-blight.jpg",
+  "boxes": [
+   [
+    0.481,
+    0.311,
+    0.205,
+    0.233
+   ]
+  ]
+ },
+ {
+  "id": "potato-early-blight",
+  "crop": "potato",
+  "problem": "early_blight",
+  "url": "/img/drone/potato-early-blight.jpg",
+  "boxes": [
+   [
+    0.215,
+    0.39,
+    0.229,
+    0.258
+   ]
+  ]
+ },
+ {
+  "id": "potato-healthy",
+  "crop": "potato",
+  "problem": null,
+  "url": "/img/drone/potato-healthy.jpg",
+  "boxes": []
+ },
+ {
+  "id": "brinjal-shoot-borer",
+  "crop": "brinjal",
+  "problem": "shoot_fruit_borer",
+  "url": "/img/drone/brinjal-shoot-borer.jpg",
+  "boxes": [
+   [
+    0.363,
+    0.284,
+    0.196,
+    0.343
+   ]
+  ]
+ },
+ {
+  "id": "okra-yellow-vein",
+  "crop": "okra",
+  "problem": "yellow_vein_mosaic",
+  "url": "/img/drone/okra-yellow-vein.jpg",
+  "boxes": [
+   [
+    0.426,
+    0.314,
+    0.218,
+    0.308
+   ]
+  ]
+ },
+ {
+  "id": "cauliflower-black-rot",
+  "crop": "cauliflower",
+  "problem": "black_rot",
+  "url": "/img/drone/cauliflower-black-rot.jpg",
+  "boxes": [
+   [
+    0.379,
+    0.392,
+    0.194,
+    0.256
+   ]
+  ]
+ },
+ {
+  "id": "cauliflower-dbm",
+  "crop": "cauliflower",
+  "problem": "diamondback_moth",
+  "url": "/img/drone/cauliflower-dbm.jpg",
+  "boxes": [
+   [
+    0.471,
+    0.352,
+    0.252,
+    0.321
+   ]
+  ]
+ },
+ {
+  "id": "chilli-nitrogen",
+  "crop": "chilli",
+  "problem": "nitrogen_deficiency",
+  "url": "/img/drone/chilli-nitrogen.jpg",
+  "boxes": [
+   [
+    0.255,
+    0.238,
+    0.245,
+    0.345
+   ]
+  ]
+ },
+ {
+  "id": "paddy-water-stress",
+  "crop": "paddy",
+  "problem": "water_stress",
+  "url": "/img/drone/paddy-water-stress.jpg",
+  "boxes": [
+   [
+    0.299,
+    0.295,
+    0.451,
+    0.394
+   ]
+  ]
+ },
+ {
+  "id": "wheat-healthy",
+  "crop": "wheat",
+  "problem": null,
+  "url": "/img/drone/wheat-healthy.jpg",
+  "boxes": []
+ }
+]

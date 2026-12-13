@@ -1,0 +1,12 @@
+import i18n from '@/i18n';
+const loc = () => (i18n.language === 'en' ? 'en-IN' : 'hi-IN');
+export const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+export const num = (n: number, d = 0) => n.toLocaleString(loc(), { maximumFractionDigits: d, minimumFractionDigits: d });
+export const pct = (n: number, d = 1) => `${num(n, d)}%`;
+export const acres = (n: number) => `${num(n, n < 1 ? 2 : 1)}`;
+export const dateShort = (iso: string) => new Date(iso).toLocaleDateString(loc(), { day: 'numeric', month: 'short' });
+export const dateLong = (iso: string) => new Date(iso).toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+export const time = (iso: string) => new Date(iso).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' });
+export const isoDate = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+export const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
+export const daysAgo = (n: number) => addDays(new Date(), -n).toISOString();
